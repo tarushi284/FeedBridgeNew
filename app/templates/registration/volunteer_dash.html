@@ -1,0 +1,115 @@
+{% extends "base_dash.html" %}
+{% load static %}
+
+
+{% block title %}
+VOLUNTEER Dashboard
+{% endblock title %}
+
+
+{% block favicon %}
+<link rel="icon" href="{% static "images/dashboard.png" %}">
+{% endblock favicon %}
+
+
+{% block content %}
+
+  <!--navbar-->
+  <nav class="bg-gradient-to-br from-blue-900 to-green-800 text-white p-5 flex justify-between items-center">
+    <h1 class="text-2xl font-bold"><a href="{% url 'ngodash' %}">VOLUNTEER Dashboard</a></h1>
+    <ul class="flex space-x-6">
+      <li><a href="{% url "homepage" %}" class="text-white font-semibold text-xl hover:underline">Home</a></li>
+      <li><a href="#" class="hover:text-amber-800 text-white font-semibold text-xl hover:underline">📍Track My Route</a></li>
+      <li>
+        <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="text-white font-semibold text-xl hover:underline">Logout</button>
+        </form>
+      </li>
+    </ul>
+  </nav>
+
+
+  <main class="p-6 space-y-12 max-w-7xl mx-auto">
+    <h2 class="text-center text-4xl font-extrabold text-black p-5 mb-11">WELCOME, {{user.username}}!👋</h2>
+
+    <!-- Donation Requests -->
+    <section>
+      <h2 class="text-3xl font-extrabold text-blue-800 mb-11 text-center hover:underline">📝 CLAIM A TASK</h2>
+
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {% if claimable %}
+        {% for donation in claimable %}
+        <div class="bg-white shadow-2xl rounded-lg p-4 transition-transform hover:scale-105 ">
+          <!--donor name-->
+          <h3 class="text-xl font-bold mb-2 text-indigo-800">{{donation.donor_name.full_name}}</h3>
+          <!--donation details-->
+          <p><strong>Item:</strong> {{donation.item_name}}</p>
+          <p><strong>Qty:</strong> {{donation.quantity}}</p>
+          <p><strong>Expiry:</strong> {{donation.expiry_date}}</p>
+          <p><strong>Location:</strong> {{donation.location}}</p>
+          <!--claim button form-->
+          <form action="{% url 'volunteerdash' %}" method="POST" class="mt-4">
+            {%csrf_token%}
+            <input type="hidden" name="donation_id" value="{{donation.id}}">
+            <input type="hidden" name="action" value="claim">
+            <button type="submit" class="hover:cursor-pointer bg-blue-700 hover:bg-blue-600 text-white text-bold px-4 py-2 rounded">
+              CLAIM TASK
+          </form>
+        </div>
+        {% endfor %}
+      {% else %}
+      <p class="text-gray-500 text-center text-2xl font-bold">No tasks to claim right now!</p>
+      {% endif %}
+      </div>
+    </section>
+
+    <!-- Picked up -->
+    <section>
+      <h2 class="text-3xl text-green-800 mb-11 font-extrabold text-center hover:underline">🚚 PICKED UP TASKS</h2>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 hover:scale-105 transition-transform">
+      {% if picked_up %}
+        {% for d in picked_up %}
+        <div class="bg-white shadow-lg rounded-lg p-4">
+          <h3 class="text-xl font-bold mb-2 text-indigo-800">{{d.donor_name.full_name}}</h3>
+          <p><strong>Item:</strong> {{d.item}}</p>
+          <p><strong>Status:</strong> {{d.status}}</p>
+          <p><strong>Location:</strong> {{d.location}}</p>
+          <form action="{% url 'volunteerdash' %}" method="POST" class="mt-2">
+            {%csrf_token%}
+            <input type="hidden" name="donation_id" value="{{d.id}}">
+            <input type="hidden" name="action" value="deliver">
+            <button class="hover:cursor-pointer bg-blue-700 hover:bg-blue-600 text-white text-bold px-4 py-2 rounded">MARK AS DELIVERED</button>
+          </form>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-gray-500 text-center text-2xl font-bold ">No tasks picked up yet!</p>
+        {% endif %}
+      </div>
+    </section>
+
+    
+    <!--Delivered-->
+    <section>
+      <h2 class="text-3xl text-green-800 mb-11 font-extrabold text-center hover:underline">📦 DELIVERED TASKS</h2>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 hover:scale-105 transition-transform">
+      {% if delivered %}
+        {% for d in delivered %}
+        <div class="bg-white shadow-lg rounded-lg p-4">
+          <h3 class="text-xl font-bold mb-2 text-indigo-800">{{d.donor_name.full_name}}</h3>
+          <p><strong>Item:</strong> {{d.item_name}}</p>
+          <p><strong>Quantity:</strong> {{d.quantity}}</p>
+          <p><strong>Location:</strong> {{d.location}}</p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-gray-500 text-center text-2xl font-bold ">No deliveries made yet!</p>
+        {% endif %}
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
+{% endblock content %}

@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="{% static "images/food-donation.png" %}">
+    <title>FeedBridge</title>
+</head>
+<body class="font-[Inter]">
+
+    <!--navbar-->
+    <div class="mx-auto max-w-7xl mt-[20px]">
+        <nav class="flex flex-col md:flex-row sticky top-0 z-50 justify-between items-center">
+        <div class="icon text-3xl font-extrabold transition-transform duration-200 hover:scale-110">
+            <a href="{% url 'homepage' %}"><span class="text-green-700">Feed</span><span class="text-yellow-500">Bridge</span></a>
+        </div>
+        <div class="flex ">
+        <ul class="flex flex-col sm:flex-row items-center">
+            <li class=" mt-[10px] mx-3 text-xl"><a href="#about" class="no-underline hover:underline hover:text-blue-900">About</a></li>
+            <li class=" mt-[10px] mx-3 text-xl"><a href="#howitworks" class="no-underline hover:underline hover:text-blue-900">How It Works</a></li>
+            <li class=" mt-[10px] mx-3 text-xl"><a href="#volunteer" class="no-underline hover:underline hover:text-green-800">Volunteer</a></li>
+            <li class=" mt-[10px] mx-3 text-xl"><a href="#contact" class="no-underline hover:underline hover:text-blue-900">Contact</a></li>
+            <li class=" mt-[10px] mx-3 text-xl"><a href="#" class="font-extrabold text-red-900 no-underline hover:underline hover:text-red-800">DISASTER ZONES</a></li>
+        </ul>
+        <!--<button class="ml-[30px] bg-blue-800 hover:bg-blue-900 px-5 py-3 mx-3 rounded text-white font-bold  transition-transform duration-200 hover:scale-110">LOGIN</button>
+        <button class="ml-[30px] bg-green-700 hover:bg-green-800 px-5 py-3 mx-3 rounded text-white font-bold transition-transform duration-200 hover:scale-110">REGISTER</button></div>-->
+
+        {% if user.is_authenticated %}
+        <button class="ml-[30px] bg-blue-300 px-5 py-3 mx-3 rounded text-white font-bold opacity-60 cursor-not-allowed pointer-events-none">
+        LOGIN
+        </button>
+        <button class="ml-[30px] bg-green-300 px-5 py-3 mx-3 rounded text-white font-bold opacity-60 cursor-not-allowed pointer-events-none">
+        REGISTER
+        </button>
+        {% else %}
+        <a href="{% url 'login' %}">
+        <button class="ml-[30px] bg-blue-800 hover:bg-blue-900 px-5 py-3 mx-3 rounded text-white font-bold  transition-transform duration-200 hover:scale-110">
+        LOGIN
+        </button>
+        </a>
+        <a href="{% url 'authView' %}">
+        <button class="ml-[30px] bg-green-700 hover:bg-green-800 px-5 py-3 mx-3 rounded text-white font-bold transition-transform duration-200 hover:scale-110">
+        REGISTER
+        </button>
+        </a>
+        {% endif %}
+
+        </nav>
+    </div>
+
+    <!--section 1 -->
+    <section  id="section1" class="mt-[30px] h-[85vh] bg-cover bg-center flex items-center justify-center text-center relative" style="background-image:url('{% static "images/head.avif" %}');">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div> <!-- Overlay -->
+        <div class="relative z-10 text-white px-4">
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-4">End Food Waste. Feed Communities.</h1>
+        <p class="md:text-2xl mb-6 mt-[20px]">Connecting donors, NGOs, and volunteers — one meal at a time.</p>
+        <button class="mt-[50px] bg-green-800 hover:bg-green-900 text-white py-7 px-5 text-xl font-bold transition-transform duration-200 hover:scale-110"><a href="{% url 'choicepage' %}">GET STARTED</a></button>
+        </div>
+    </section>
+
+    <!--about us -->
+    <section id="about">
+        <h2 class="mt-[30px] text-4xl font-extrabold text-center mb-8 text-blue-800 hover:underline">ABOUT US</h2>
+        <div class="max-w-4xl mx-auto text-lg text-gray-700 leading-relaxed">
+            <p class="mb-6">
+            <strong class="font-bold">FeedBridge</strong> is a tech-driven platform built to solve one of the most heartbreaking issues today — food waste amidst hunger. Every day, tons of edible food go unused, while millions go to bed hungry.
+            </p>
+
+            <p class="mb-6">
+            Our platform connects <span class="font-semibold text-green-700">food donors</span> (like individuals, restaurants, and retailers) with <span class="font-semibold text-green-700">verified NGOs</span> and <span class="font-semibold text-green-700">volunteers</span> who can distribute this surplus to those in need — quickly, efficiently, and safely.
+            </p>
+            <div class="bg-green-100 border-l-4 border-b-4 border-green-500 p-4 my-6 rounded-lg shadow">
+            <p class="font-semibold text-gray-800">Our Mission:</p>
+            <p>To bridge the gap between surplus and scarcity by using technology to fight hunger, reduce waste, and empower communities.</p>
+            </div>
+            <p class="mb-6">
+            With real-time tracking, role-based dashboards, and even a disaster alert system, we're not just a website — we're a movement to make food access equitable and impactful.
+            </p>
+
+            <p class="mb-6 font-semibold italic text-blue-800">
+            Because no meal should be wasted when someone is still hungry.
+            </p>
+        </div>
+    </section>
+
+
+    <!--how it works section-->
+    <section id="howitworks" class=" mt-[30px] bg-repeat bg-center bg-[#f8fafc] py-16 px-6 md:px-24" style="background-image: url('{% static 'images/bg.png' %}');">
+        <h2 class="text-4xl font-extrabold text-center mb-12 text-blue-800 hover:underline">How It Works</h2>
+        <!--all three divs-->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto text-center">
+            <!--first div-->
+        <div class="bg-white p-8 rounded-lg shadow-xl transition-transform duration-200 hover:scale-105">
+            <img src="{% static 'images/img1.avif' %}" alt="Donor" class="w-40 mx-auto mb-4">
+            <h3 class="text-xl font-bold text-green-700 mb-2">1. Post Food</h3>
+            <p>Donors/NGOs post surplus food with quantity, expiry, and location.</p>
+        </div>
+        <!--second div-->
+        <div class="bg-white p-8 rounded-lg shadow-xl transition-transform duration-200 hover:scale-105">
+            <img src="{% static "images/img2.avif" %}" alt="Volunteer" class="w-40 mx-auto mb-4">
+            <h3 class="text-xl font-bold text-green-700 mb-2">2. Get Matched</h3>
+            <p>Nearby volunteers see posts and claim deliveries in real-time.</p>
+        </div>
+        <!--third div-->
+        <div class="bg-white p-8 rounded-lg shadow-xl transition-transform duration-200 hover:scale-105">
+            <img src="{% static "images/img3.avif" %}" alt="Tracking" class="w-40 mx-auto mb-4">
+            <h3 class="text-xl font-bold text-green-700 mb-2">3. Deliver & Track</h3>
+            <p>Volunteers deliver food to those in need — tracked via Google Maps.</p>
+        </div>
+
+        </div>
+
+        <p class="mt-10 text-center text-lg text-gray-700">
+        Whether you're donating or delivering, FeedBridge makes it fast, transparent, and impactful.
+        </p>
+    </section>
+
+    <!--volunteer today-->
+    <section id="volunteer" class="bg-gradient-to-b from-green-50 to-green-100 py-10 px-6 md:px-24  text-center">
+        <h2 class="text-4xl font-extrabold text-green-800 mb-6 text-center hover:underline">Volunteer Today</h2>
+        <p class="text-xl text-gray-700 mb-8 max-w-3xl mx-auto leading-relaxed">
+        Your time and effort can feed someone’s tomorrow. Join our team of passionate volunteers and help us deliver surplus food to those who need it the most.
+        </p>
+        <img src="{% static "images/v.avif" %}" alt="Volunteer Image" class="w-[300px] mx-auto mb-10 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-200">
+        <a href="#register">
+        <button class="text-center bg-green-700 hover:bg-green-800 text-white text-lg font-semibold px-8 py-4 rounded transition-transform duration-200 hover:scale-105">
+        <a href="{% url 'choicepage' %}">Become a Volunteer</a>
+        </button>
+        </a>
+    </section>
+
+    <!--contact us-->
+    <section id="contact">
+        <!-- footer -->
+    <footer class="bg-blue-950 text-white py-10">
+
+        <div class="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+    
+        <!-- about -->
+        <div>
+        <h3 class="text-xl font-bold mb-4">FeedBridge</h3>
+        <p class="text-sm leading-relaxed">
+        Fighting hunger by connecting donors, NGOs & volunteers. 
+        Together, we’re building a future with zero food waste.
+        </p>
+        </div>
+
+        <!-- links -->
+        <div>
+        <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+        <li><a href="#about" class="hover:underline">About Us</a></li>
+        <li><a href="#howitworks" class="hover:underline">How It Works</a></li>
+        <li><a href="#volunteer" class="hover:underline">Volunteer</a></li>
+        <li><a href="#contact" class="hover:underline">Contact</a></li>
+        </ul>
+        </div>
+
+        <!-- contact / credits -->
+        <div>
+        <h4 class="text-lg font-semibold mb-4">Stay Connected</h4>
+        <p class="text-sm">Email: feedbridge@gmail.com</p>
+        <p class="text-sm mt-4 italic">Made with ❤️ by Team FeedBridge</p>
+        </div>
+        </div>
+
+        <div class="border-t border-green-700 mt-8 pt-4 text-center text-sm text-green-200">
+        © 2025 FeedBridge. All rights reserved.
+        </div>
+    </footer>
+    </section>
+
+    
+    <!-- Chatbot -->
+    <div id="chatbot" class="fixed bottom-5 right-5 z-50">
+        <button id="chatToggle" class="bg-green-700 text-white px-4 py-3 rounded-full shadow-lg hover:bg-green-800 transition">
+            💬 Chat with us
+        </button>
+        <div id="chatBox" class="hidden mt-2 bg-white border border-gray-300 rounded-lg w-80 shadow-lg">
+            <div class="bg-green-700 text-white px-4 py-2 rounded-t-lg font-bold">FeedBridge Bot</div>
+            <div id="chatMessages" class="h-64 overflow-y-auto p-3 text-sm space-y-2 bg-gray-50"></div>
+            <div class="flex p-2 border-t border-gray-300">
+                <input id="userInput" type="text" placeholder="Type a message..." class="flex-1 px-3 py-2 border rounded-l-lg focus:outline-none">
+                <button id="sendBtn" class="bg-green-700 text-white px-4 rounded-r-lg hover:bg-green-800">Send</button>
+            </div>=
+            ]
+
+    
+        </div>
+    </div>
+
+    <script>
+        const chatToggle = document.getElementById('chatToggle');
+        const chatBox = document.getElementById('chatBox');
+        const sendBtn = document.getElementById('sendBtn');
+        const userInput = document.getElementById('userInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatToggle.addEventListener('click', () => {
+            chatBox.classList.toggle('hidden');
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+          function sendMessage() {
+            const msg = userInput.value.trim();
+            if (msg === "") return;
+            chatMessages.innerHTML += <div class="text-right"><span class="inline-block bg-green-200 px-3 py-1 rounded-lg">${msg}</span></div>;
+            userInput.value = "";
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            let response = "Sorry, I didn’t get that.";
+            if (msg.toLowerCase().includes("hello") || msg.toLowerCase().includes("hi")) {
+                response = "Hello! How can I assist you today?";
+            } else if (msg.toLowerCase().includes("volunteer")) {
+                response = "You can volunteer by clicking the 'Volunteer Today' section or registering.";
+            } else if (msg.toLowerCase().includes("donate")) {
+                response = "We welcome food donations! You can register as a donor and start posting.";
+            }
+
+            setTimeout(() => {
+                chatMessages.innerHTML += <div class="text-left"><span class="inline-block bg-gray-200 px-3 py-1 rounded-lg">${response}</span></div>;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 600);
+        }
+    </script>
+
+
+</body>
+</html>

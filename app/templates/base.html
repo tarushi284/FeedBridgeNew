@@ -1,0 +1,32 @@
+{% load static %}
+{% load tailwind_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    {% tailwind_css %}
+    
+    {% comment %} block to inject page specific css {% endcomment %}
+    {% block extra_css %}{% endblock extra_css %}
+
+    {% comment %} load favicon {% endcomment %}
+    {% block favicon %}
+    {% endblock favicon %}
+
+
+    <title>
+        {% block title %}
+        default title
+        {% endblock title %}
+    </title>
+</head>
+<body class="font-[Inter] bg-cover bg-center bg-no-repeat" style="background-image:url('{% static "images/loginbg.avif" %}')">
+    {% block content %}
+    default content
+    {% endblock content %}
+
+</body>
+</html>

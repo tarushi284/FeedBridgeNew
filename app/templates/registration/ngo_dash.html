@@ -1,0 +1,136 @@
+{% extends "base_dash.html" %}
+{% load static %}
+
+
+{% block title %}
+NGO Dashboard
+{% endblock title %}
+
+
+{% block favicon %}
+<link rel="icon" href="{% static "images/dashboard.png" %}">
+{% endblock favicon %}
+
+
+{% block content %}
+
+  <!--navbar-->
+  <nav class="bg-gradient-to-br from-blue-900 to-green-800 text-white p-5 flex justify-between items-center">
+    <h1 class="text-2xl font-bold"><a href="{% url 'ngodash' %}">NGO Dashboard</a></h1>
+    <ul class="flex space-x-6">
+      <li><a href="{% url "homepage" %}" class="text-white font-semibold text-xl hover:underline">Home</a></li>
+      <li><a href="#" class="hover:text-amber-800 text-white font-semibold text-xl hover:underline">📍Live Tracking</a></li>
+      <li>
+        <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="text-white font-semibold text-xl hover:underline">Logout</button>
+        </form>
+      </li>
+    </ul>
+  </nav>
+
+
+  <!--to display messages-->
+  {% if messages %}
+  <div class="px-6 pt-4 py-2"> 
+    {% for message in messages  %}
+    <div class="p-4 mb-4 rounded text-white 
+    {% if message.tags == 'success' %}bg-green-600 
+    {% elif message.tags == 'error' %}bg-red-600 
+    {% else %}bg-blue-600{% endif %} text-center text-xl">
+    {{message}}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+
+  <main class="p-6 space-y-12 max-w-7xl mx-auto">
+    <h2 class="text-center text-4xl font-extrabold text-black p-5 mb-11">WELCOME, {{user.username}}!👋</h2>
+
+    <!-- Donation Requests -->
+    <section>
+      <h2 class="text-3xl font-extrabold text-blue-800 mb-11 text-center hover:underline">📦 DONATION REQUESTS</h2>
+
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {% if donation_requests %}
+        {% for donation in donation_requests %}
+        <div class="bg-white shadow-2xl rounded-lg p-4 transition-transform hover:scale-105 hover:cursor-pointer">
+          <h2 class="text-xl font-bold mb-2">{{donation.donor_name}}</h2>
+          <p><strong>Item:</strong> {{donation.item_name}}</p>
+          <p><strong>Qty:</strong> {{donation.quantity}}</p>
+          <p><strong>Expiry:</strong> {{donation.expiry_date}}</p>
+          <p><strong>Location:</strong> {{donation.location}}</p>
+          <div class="flex justify-end gap-2 mt-4">
+            <form action="{% url 'accept_donation' donation.id %}" method="POST">
+              {%csrf_token%}
+              <button class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">Accept</button>
+            </form>
+            <form action="{% url 'reject_donation' donation.id  %}" method="POST">
+              {%csrf_token%}
+              <button class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700">Reject</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-gray-500 text-center text-2xl font-bold">No donation requests right now!</p>
+        {% endif %}
+
+      </div>
+    </section>
+
+    <!-- Volunteer Status -->
+    <section>
+          <h2 class="text-3xl font-extrabold text-blue-800 mb-11 text-center hover:underline">🚶‍♂️ VOLUNTEERS OVERVIEW</h2>
+            {% if volunteer_info %}
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for v in volunteer_info %}
+                  <div class="bg-white shadow-md p-4 rounded-lg hover:scale-105 transition-transform m-3">
+                    <h3 class="text-xl font-bold text-indigo-700">{{ v.name }}</h3>
+                    <p><strong>Email:</strong> {{ v.email }}</p>
+                    <p><strong>Contact:</strong> {{ v.contact }}</p>
+                    <p><strong>City:</strong> {{ v.city }}</p>
+                    <p><strong>Status:</strong> 
+                      {% if v.status == "Delivered" %}
+                        <span class="text-green-600 font-semibold">{{ v.status }}</span>
+                      {% elif v.status == "Claimed" %}
+                        <span class="text-yellow-600 font-semibold">On the way</span>
+                      {% else %}
+                        <span class="text-blue-600 font-semibold">Available for Delivery</span>
+                      {% endif %}
+                    </p>
+                    {% if v.status != "Available for Delivery" %}
+                    <p><strong>Item:</strong> {{ v.item }}</p>
+                    <p><strong>ETA:</strong> {{ v.eta }}</p>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+            <p class="text-center text-gray-500 font-semibold">No volunteers registered yet.</p>
+            {% endif %}
+    </section>
+
+    
+    <!-- Profile Edit (keep or remove if needed) -->
+    <section>
+      <h2 class="text-3xl text-center font-extrabold text-purple-800 mb-4 hover:underline">📝 EDIT PROFILE</h2>
+      <form class="bg-white p-6 rounded-lg shadow space-y-4" method="POST">
+        {%csrf_token%}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {{form.ngo_name}}
+          {{ form.email }}
+          {{ form.city }}
+          {{ form.contact_number }}
+        </div>
+        <div class="text-right">
+          <button type="submit" class="bg-blue-800 text-white px-6 py-2 rounded hover:bg-blue-900 cursor-pointer">Update Profile</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>
+{% endblock content %}

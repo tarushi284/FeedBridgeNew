@@ -1,0 +1,19 @@
+{% load static %}
+{% load static tailwind_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    {% tailwind_css %}
+    <title>{% block title %}{% endblock title %}</title>
+    {% block favicon %}{% endblock favicon %}
+</head>
+<body class="font-[Inter]" style="background-color:#C7D9DD">
+    {% block content %}{% endblock content %}
+    
+</body>
+</html>

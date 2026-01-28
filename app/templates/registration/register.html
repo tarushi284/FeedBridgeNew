@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+Register Page
+{% block title %}
+signup
+{% endblock title %}
+
+{% block favicon %}
+<link rel="icon" href="{% static "images/register.png" %}">
+{% endblock favicon %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dist/register.css' %}">
+{% endblock extra_css %}
+
+
+{% block content %}
+<div class="min-h-screen flex flex-col justify-center items-center gap-[2rem]">
+
+<form method="POST">
+  <div class="register-form flex flex-col justify-center items-center bg-white rounded-lg w-[600px] h-[570px] gap-3">
+  <h2 class="text-3xl text-center font-bold text-blue-950 p-5 hover:underline">Register To FeedBridge</h2>
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit" class="bg-blue-900 text-white py-3  px-11 rounded-lg align-center cursor-pointer hover:scale-105 font-bold"><a href="{% static "login" %}"></a>REGISTER</button>
+  </div>
+</form>
+
+</div>
+
+{% endblock content %}

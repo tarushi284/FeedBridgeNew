@@ -1,0 +1,106 @@
+{% extends "base_dash.html" %}
+{% load static %}
+
+
+{% block title %}
+DONOR Dashboard
+{% endblock title %}
+
+
+{% block favicon %}
+<link rel="icon" href="{% static "images/dashboard2.png" %}">
+{% endblock favicon %}
+
+
+{% block content %}
+
+
+<!--navbar-->
+<nav class="bg-gradient-to-br from-blue-900 to-green-800 text-white p-5 flex justify-between items-center">
+    <h1 class="text-2xl font-bold"><a href="{% url 'donordash' %}">DONOR Dashboard</a></h1>
+    <ul class="flex space-x-6">
+      <li><a href="{% url "homepage" %}" class="text-white font-semibold text-xl hover:underline">Home</a></li>
+      <li><a href="#" class="hover:text-amber-800 text-white font-semibold text-xl hover:underline">📍Delivery Status</a></li>
+      <li>
+        <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="text-white font-semibold text-xl hover:underline">Logout</button>
+        </form>
+      </li>
+    </ul>
+</nav>
+
+
+<!--to display messages-->
+{% if messages %}
+<div class="px-6 pt-4 py-2"> 
+    {% for message in messages  %}
+    <div class="p-4 mb-4 rounded text-white 
+    {% if message.tags == 'success' %}bg-green-600 
+    {% elif message.tags == 'error' %}bg-red-600 
+    {% else %}bg-blue-600{% endif %} text-center text-xl">
+    {{message}}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main class="p-6 max-w-6xl mx-auto space-y-10">
+
+  <h2 class="text-4xl font-extrabold text-center text-black mb-4">Welcome, {{ user.username }}! 👋</h2>
+
+  <div class="flex justify-center items-center mt-11">
+    <h3 class="text-center text-green-900 text-3xl font-bold m-3">Ready to Donate? 👉</h3>
+  <button type="submit" class="text-center px-9 py-4 m-5 bg-blue-700 hover:bg-blue-800 text-2xl font-bold rounded-lg hover:cursor-pointer"><a href="{% url 'donate' %}">Make A Donation</a></button>
+  </div>
+
+  <div class="p-11">
+  <!-- Section: Pending Donations -->
+  <h2 class="text-2xl font-bold text-center mb-5 text-yellow-700">⏳ Pending Donations</h2>
+  <div class="space-y-4">
+    {% for donation in pending %}
+    <div class="bg-yellow-100 transition-transform hoverbg-yellow-100 border-l-4 border-yellow-500 p-4 shadow rounded">
+      <h3 class="text-lg font-semibold">Donation: {{donation.item_name}}</h3>
+      <p>Location: {{donation.location}}</p>
+      <p>Date: {{donation.expiry_date}}</p>
+      <p>Status: <span class="text-yellow-700 font-semibold">{{donation.status}}</span></p>
+    </div>
+    {% empty %}
+    <p class="text-center text-bold text-xl text-gray-600">No pending donations.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Section: Accepted Donations -->
+  <h2 class="text-2xl font-bold text-center mt-10 mb-5 text-green-700">✅ Accepted Donations</h2>
+  <div class="space-y-4">
+    {% for donation in accepted %}
+    <div class="bg-green-100 border-l-4 border-green-600 p-4 shadow rounded">
+      <h3 class="text-lg font-semibold">Donation: {{donation.item_name}}</h3>
+      <p>Location: {{donation.location}}</p>
+      <p>Date: {{donation.expiry_date}}</p>
+      <p>Status: <span class="text-green-700 font-semibold">{{donation.status}}</span></p>
+    </div>
+    {% empty %}
+    <p class="text-center text-gray-600 text-bold text-xl">No accepted donations.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Section: Rejected Donations -->
+  <h2 class="text-2xl font-bold text-center mt-10 mb-5 text-red-700">❌ Rejected Donations</h2>
+  <div class="space-y-4">
+    {% for donation in rejected %}
+    <div class="bg-red-100 border-l-4 border-red-600 p-4 shadow rounded">
+      <h3 class="text-lg font-semibold">Donation: {{donation.item_name}}</h3>
+      <p>Location: {{donation.location}}</p>
+      <p>Date: {{donation.expiry_date}}</p>
+      <p>Status: <span class="text-red-700 font-semibold">{{donation.status}}</span></p>
+    </div>
+    {% empty %}
+    <p class="text-center text-gray-600 text-bold text-xl">No rejected donations.</p>
+    {% endfor %}
+  </div>
+</div>
+</main>
+
+
+{% endblock content %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+DONOR Registration
+{% endblock title %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "css/dist/ngo_register.css" %}">
+{% endblock extra_css %}
+
+
+{% block favicon %}
+<link rel="icon" href="{% static "images/register.png" %}">
+{% endblock favicon %}
+
+
+{% block content %}
+<div class="min-h-screen flex flex-col items-center justify-center gap-[2rem]">
+    <form method="POST">
+        <div class="flex flex-col items-center bg-white rounded-lg gap-3 w-[500px] h-[520px]">
+            <h2 class=" underline text-3xl text-center font-extrabold text-green-950 p-5 ">DONOR REGISTRATION FORM</h2>
+            {%csrf_token%}
+            {{form}}
+            <button type="submit" class="bg-green-700 px-10 py-3 mt-3 hover:scale-105 rounded-lg font-bold text-black hover:bg-green-600 cursor-pointer">SUBMIT</button>
+            <p class="pb-2">Already a registered donor?<a href="{% url 'donordash' %}" class="text-blue-700 hover:underline font-semibold"> DONOR DASHBOARD</a></p>
+        </div>
+    </form>
+</div>
+{% endblock content %}

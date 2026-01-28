@@ -1,0 +1,25 @@
+{% load static %}
+{% load static tailwind_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="{% static "images/c.png" %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    {% tailwind_css %}
+    <title> YOUR ROLE</title>
+</head>
+<body class="font-[Inter] bg-cover bg-center bg-no-repeat min-h-screen flex flex-col justify-center items-center" style="background-image: url('{% static "images/choice.avif" %}')">
+    <div class="bg-white gap-[2rem] w-[550px] h-[500px] flex flex-col justify-center items-center p-4 rounded-xl">
+    <h1 class="text-[45px] font-extrabold hover:underline">CHOOSE YOUR ROLE</h1> 
+    <div class="flex flex-col"> 
+    <button class="transition-transform rounded-lg font-bold text-xl cursor-pointer hover:scale-110 w-full my-5 px-11 py-5 bg-blue-700"><a href="{% url 'donor_register' %}">DONOR</a></button>
+    <button class=" transition-transform rounded-lg font-bold text-xl cursor-pointer hover:scale-110 w-full my-5  px-11 py-5 bg-green-700"><a href="{% url 'ngo_register_view' %}">NGO</a></button>
+    <button class=" transition-transform rounded-lg font-bold text-xl cursor-pointer hover:scale-110 w-full my-5  px-11 py-5 bg-yellow-600"><a href="{% url 'volunteer_profile_register' %}">VOLUNTEER</a></button>
+    </div>
+    </div>
+</body>
+</html>

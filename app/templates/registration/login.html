@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Login Page
+{% endblock title %}
+
+
+{% block favicon %}
+<link rel="icon" href="{% static "images/login.png" %}">
+{% endblock favicon %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dist/login.css' %}">
+{% endblock extra_css %}
+
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center">
+  <form method="POST">
+    <div class="form-login rounded-lg  w-[400px] text-md flex flex-col  items-center bg-white shadow-md gap-4">
+      <h1 class="hover:underline text-green-800 text-3xl font-bold mb-4">Login To FeedBridge</h1>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="mt-[10px]  text-black rounded hover:scale-105 transform-transition font-medium">
+        SUBMIT
+      </button>
+      <p class="pb-[10px]">Don't have an account?<a  class="text-green-800 hover:underline" href="{% url "authView" %}"> Register Here</a></p>
+    </div>
+  </form>
+</div>
+{% endblock content %}
